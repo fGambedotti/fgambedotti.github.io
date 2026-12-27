@@ -58,7 +58,8 @@ a:hover .ph-arrow-up-right {transform:translate(.07em,-.07em)}
 .site-nav,.site-footer,.inner-page main {width:var(--width); margin:auto}
 .site-nav,.home-nav {font-size:clamp(16px,1.48vw,24px); font-weight:740; letter-spacing:-.045em; padding:clamp(14px,1vw,22px) 0}
 .site-nav {position:relative; z-index:3}
-.nav-name {margin-right:auto; font-size:1.32em; font-weight:800; letter-spacing:-.06em; white-space:nowrap}
+.nav-name {display:inline-flex; align-items:center; gap:.22em; margin-right:auto; font-size:1.32em; font-weight:800; letter-spacing:-.06em; white-space:nowrap}
+.nav-name img {width:1.32em; height:1.32em; flex:none}
 .nav-links a.active {color:var(--accent)}
 .nav-toggle {display:none; align-items:center; justify-content:center; width:44px; height:44px; font-size:28px}
 .nav-contact,.primary-link,.sub-btn,.product-action,.waitlist-form button {

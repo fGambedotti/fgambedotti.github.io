@@ -9,6 +9,7 @@ const pages = {
   'about.html': 'about',
 };
 
+const brand = (await readFile('partials/brand.html', 'utf8')).trim();
 const homeNav = (await readFile('partials/home-nav.html', 'utf8')).trim();
 const navTemplate = await readFile('partials/site-nav.html', 'utf8');
 const footer = (await readFile('partials/site-footer.html', 'utf8')).trim();
@@ -53,6 +54,7 @@ async function homeChapters() {
 
 for (const [file, activePage] of Object.entries(pages)) {
   let html = await readFile(file, 'utf8');
+  html = replaceBlock(html, 'BRAND', null, brand);
   html = replaceBlock(html, 'SITE-NAV', /<nav class="site-nav"[\s\S]*?<\/nav>/, renderNav(activePage));
   if (activePage === 'home') {
     html = replaceBlock(html, 'CHAPTERS', null, await homeChapters());
@@ -61,4 +63,4 @@ for (const [file, activePage] of Object.entries(pages)) {
   await writeFile(file, html);
 }
 
-console.log(`Synchronized navigation and footer across ${Object.keys(pages).length} pages.`);
+console.log(`Synchronized branding, navigation and footer across ${Object.keys(pages).length} pages.`);
