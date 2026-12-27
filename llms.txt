@@ -14,7 +14,7 @@ Federico Gambedotti is a London-based PhD researcher at University College Londo
 ## Current work
 
 - Research: how energy communities, flexibility, and demand reduction can support a fairer UK energy transition.
-- Building: validating Power Haven, which connects data-centre batteries to electricity-grid flexibility needs.
+- Building: 1610LAB, a collection of independent apps and games at https://1610lab.pages.dev/. Contact Federico at https://fgambedotti.github.io/about.html#contact
 - Writing: selected essays about energy, AI, institutions, and society on Substack.
 - Podcast: 2Humans, co-hosted with Ross Horlock, discussing AI, energy, economics, and politics.
 

@@ -13,6 +13,9 @@ for (const page of pages) {
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
   if (duplicates.length) errors.push(`${page}: duplicate IDs ${[...new Set(duplicates)].join(', ')}`);
+  for (const [, target] of html.matchAll(/\shref="#([^"]+)"/g)) {
+    if (!ids.includes(target)) errors.push(`${page}: missing section #${target}`);
+  }
 
   const localRefs = [...html.matchAll(/(?:href|src)="([^"#]+)"/g)]
     .map((match) => match[1])

@@ -49,7 +49,18 @@ test('invalid public data is rejected instead of rendered', () => {
   assert.equal(context.__portfolio.validPortfolioPayload(invalid), null);
 });
 
-test('waitlists begin disabled and fabricated voting is gone', () => {
-  assert.match(html, /<button type="submit" disabled>Join waitlist<\/button>/);
+test('Building features only 1610LAB with direct contact and no portfolio feed', () => {
+  const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
+  assert.match(main.replace(/<[^>]+>/g, ''), /1610LAB/);
+  assert.match(main, /class="text-link" href="https:\/\/1610lab\.pages\.dev\/"[^>]*>Explore 1610LAB/);
+  assert.match(html, /class="nav-contact" href="about\.html#contact"/);
+  assert.doesNotMatch(html, /power[- ]haven|product-portfolio|waitlist-form|Side projects/i);
+  assert.equal((main.match(/<a /g) || []).length, 1);
+});
+
+test('dormant portfolio waitlists begin disabled and fabricated voting is gone', () => {
+  const container = { innerHTML: '', querySelectorAll: () => [] };
+  context.__portfolio.renderPortfolio(container, JSON.parse(fallbackText).projects);
+  assert.match(container.innerHTML, /<button type="submit" disabled>Join waitlist<\/button>/);
   assert.doesNotMatch(html + script, /data-goal|votes_|castVote|vote-count/);
 });

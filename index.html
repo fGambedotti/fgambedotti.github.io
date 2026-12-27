@@ -1,36 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Federico Gambedotti — Researcher, builder, writer, host</title>
   <meta name="description" content="Federico Gambedotti works across energy research, startup building, writing, and the 2Humans podcast.">
-  <meta name="theme-color" content="#173f31">
+  <meta name="theme-color" content="#fff1db">
   <meta property="og:title" content="Federico Gambedotti">
-  <meta property="og:description" content="Researching, building, writing, and talking about systems worth redesigning.">
+  <meta property="og:description" content="What makes a better future? I research energy at UCL, build with others and share what I learn.">
   <meta property="og:image" content="https://fgambedotti.github.io/assets/social-preview.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fgambedotti.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Federico Gambedotti">
-  <meta name="twitter:description" content="Researching, building, writing, and talking about systems worth redesigning.">
+  <meta name="twitter:description" content="What makes a better future? I research energy at UCL, build with others and share what I learn.">
   <meta name="twitter:image" content="https://fgambedotti.github.io/assets/social-preview.png">
   <link rel="canonical" href="https://fgambedotti.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Federico Gambedotti on Substack" href="https://fedegam.substack.com/feed">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Sacramento&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/icons.css">
   <script>
     (() => {
-      const saved = localStorage.getItem('fg-theme');
-      document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      let saved;
+      try { saved = localStorage.getItem('fg-theme'); } catch {}
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20260809">
+  <link rel="stylesheet" href="style.css?v=solar7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -76,68 +75,208 @@
 <body class="home-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <main class="home-shell" id="main-content">
-    <header class="home-top">
+<!-- SITE-NAV:START -->
+<nav class="home-nav" aria-label="Primary">
+  <a class="nav-name" href="index.html" aria-current="page">Federico Gambedotti</a>
+  <a href="about.html">About</a>
+  <a class="nav-contact" href="#contact">Let’s talk <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+</nav>
+<!-- SITE-NAV:END -->
+  <main id="main-content">
+    <div class="home-main" id="map">
+      <svg class="sky" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M350 810C-207 417 79 207 773 166C1102 147 1482 295 1509 513C1521 661 1341 782 1122 848C750 963 534 963 332 814"/>
+        <path pathLength="1" d="M1443 470C1435 275 1067 -98 394 214C-293 502 67 939 676 897C951 878 1459 726 1443 470Z"/>
+        <path pathLength="1" d="M80 496C246 275 539 9 856 95"/>
+        <path class="trail" d="M246 769Q-62 634 237 334Q514 124 856 95M600 969C1028 968 1450 750 1450 519"/>
+        <g class="stars">
+          <circle cx="80" cy="496" r="9"/><circle cx="856" cy="95" r="8"/>
+          <circle cx="676" cy="897" r="9"/><circle cx="1443" cy="470" r="9"/>
+        </g>
+      </svg>
+      <svg class="sky compact" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M96 228Q193 42 295 228C454 458 382 763 195 764S-50 399 96 228Z"/>
+        <path pathLength="1" d="M294 642C109 818 -76 409 98 228C290 30 473 443 294 642Z"/>
+        <path class="trail" d="M100 640C-39 487 11 293 95 226M297 226C396 328 403 485 296 640M95 640Q196 758 295 640"/>
+      </svg>
+      <div class="moons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="intro">
+        <h1>What makes<br>a better <em>future?</em></h1>
+        <p>I’m Federico. I research energy at UCL,<br> build with others and share what I learn.</p>
+      </div>
+      <nav class="work-links" id="work" aria-label="Explore my work">
+        <a class="planet research" href="#research">
+          <img src="assets/planets/research.webp" alt="" fetchpriority="high">
+          <span>Learn about<br>my research <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="planet building" href="#building">
+          <img src="assets/planets/building.webp" alt="" fetchpriority="high">
+          <span>Explore<br>my creations <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="planet podcast" href="#podcast">
+          <img src="assets/planets/podcast.webp" alt="" fetchpriority="high">
+          <span>Listen to my<br>perspective <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="planet writing" href="#writing">
+          <img src="assets/planets/writing.webp" alt="" fetchpriority="high">
+          <span>Read my<br>philosophy <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </nav>
+    </div>
+
+    <nav class="chapter-nav" aria-label="On this page">
       <div>
-        <a class="home-name" href="index.html">Federico Gambedotti</a>
-        <p class="home-role">PhD researcher · builder · writer · host</p>
+        <a href="#map" aria-label="Back to the map"><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <a href="#research">Research</a>
+        <a href="#building">Building</a>
+        <a href="#podcast">2Humans</a>
+        <a href="#writing">Writing</a>
+        <a class="chapter-talk" href="#contact">Let’s talk <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
       </div>
-      <div class="home-top-actions">
-        <a class="home-about-link" href="about.html">About</a>
-        <button class="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
-          <i class="ph ph-sun" aria-hidden="true"></i>
-          <i class="ph ph-moon" aria-hidden="true"></i>
-        </button>
-      </div>
-    </header>
-
-    <section class="home-hero" aria-labelledby="home-title">
-      <div class="home-copy">
-        <h1 class="home-statement" id="home-title">
-          All systems that run our world were
-          <span class="home-word home-word-past">designed</span>
-          by someone. AI gives us the power to
-          <span class="home-word home-word-future">redesign</span>
-          them for everyone.
-        </h1>
-      </div>
-      <figure class="home-portrait">
-        <picture>
-          <source type="image/webp" srcset="assets/portraits/federico-bio-bust-480.webp 480w, assets/portraits/federico-bio-bust-960.webp 960w" sizes="(max-width: 760px) 52vw, 21vw">
-          <img src="assets/portraits/federico-bio-bust.jpg" alt="Federico Gambedotti" width="1200" height="1803" fetchpriority="high">
-        </picture>
-      </figure>
-    </section>
-
-    <nav class="home-routes" aria-label="Explore Federico's work">
-      <a class="home-route" href="research.html">
-        <i class="ph ph-book-open-text" aria-hidden="true"></i>
-        <span>Research</span>
-        <small>Energy equity and flexibility</small>
-      </a>
-      <a class="home-route" href="building.html">
-        <i class="ph ph-cube" aria-hidden="true"></i>
-        <span>Building</span>
-        <small>Power Haven and experiments</small>
-      </a>
-      <a class="home-route" href="writing.html">
-        <i class="ph ph-pen-nib" aria-hidden="true"></i>
-        <span>Writing</span>
-        <small>Essays on systems and society</small>
-      </a>
-      <a class="home-route" href="podcast.html">
-        <i class="ph ph-microphone-stage" aria-hidden="true"></i>
-        <span>Podcast</span>
-        <small>Weekly debates on 2Humans</small>
-      </a>
     </nav>
 
-    <div class="home-bottom">
-      <a href="about.html">About &amp; contact <span aria-hidden="true">↓</span></a>
-      <span>London · United Kingdom</span>
-    </div>
-  </main>
+    <!-- CHAPTERS:START -->
+    <section class="chapter page-research" id="research" aria-labelledby="research-title">
+      <section class="page-hero">
+        <div class="page-hero-copy">
+          <h2 id="research-title">Who benefits<br>from flexible<br><em>energy?</em></h2>
+          <p>At UCL, I study how changes in when and how much electricity we use could make the UK’s energy transition fairer.</p>
+          <a class="text-link" href="https://www.ucl.ac.uk/bartlett/environment-energy-resources/environmental-design/people-institute-environmental-design-and-engineering/mphilphd-students#:~:text=Federico%20Gambedotti" target="_blank" rel="noopener noreferrer">UCL doctoral directory <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <figure class="orbit-art">
+          <svg viewBox="0 0 640 400" aria-hidden="true">
+            <ellipse pathLength="1" cx="320" cy="200" rx="335" ry="104" transform="rotate(-23 320 200)"/>
+            <path pathLength="1" d="M160 256C-35 385 654 256 589 166Q567 149 450 150"/>
+            <circle cx="542" cy="39" r="7"/><circle cx="95" cy="361" r="7"/>
+          </svg>
+          <img src="assets/planets/research.webp" alt="">
+        </figure>
+      </section>
 
-  <script src="script.js?v=20260809"></script>
+      <section class="questions">
+        <h3>Questions behind my PhD</h3>
+        <ol>
+          <li><strong>Access</strong>Who gets paid for shifting demand, and who misses out?</li>
+          <li><strong>Ownership</strong>What happens when communities own energy projects?</li>
+          <li><strong>Demand</strong>Can households use less electricity without giving up comfort?</li>
+        </ol>
+      </section>
+
+      <section class="invite">
+        <h3>Working on a related question?</h3>
+        <a class="primary-link" href="#contact">Compare notes <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      </section>
+    </section>
+    <section class="chapter page-building" id="building" aria-labelledby="building-title">
+      <section class="page-hero">
+        <div class="page-hero-copy">
+          <h2 id="building-title">1610<em>LAB</em></h2>
+          <p>A collection of independent apps and games I design and build.</p>
+          <a class="text-link" href="https://1610lab.pages.dev/" target="_blank" rel="noopener noreferrer">Explore 1610LAB <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <figure class="orbit-art">
+          <svg viewBox="0 0 640 400" aria-hidden="true">
+            <ellipse pathLength="1" cx="320" cy="200" rx="335" ry="104" transform="rotate(-23 320 200)"/>
+            <path pathLength="1" d="M160 256C-35 385 654 256 589 166Q567 149 450 150"/>
+            <circle cx="542" cy="39" r="7"/><circle cx="95" cy="361" r="7"/>
+          </svg>
+          <img src="assets/planets/building.webp" alt="">
+        </figure>
+      </section>
+    </section>
+    <section class="chapter page-podcast" id="podcast" aria-labelledby="podcast-title">
+      <section class="page-hero">
+        <div class="page-hero-copy">
+          <h2 id="podcast-title">2Humans.<br>Two points<br>of <em>view.</em></h2>
+          <p>Ross Horlock and I take a question we disagree on and talk it through, from the cost of energy to how AI changes the way we think.</p>
+          <div class="platform-links">
+          <a href="https://www.youtube.com/@2HumansPodcast" target="_blank" rel="noopener noreferrer"><i class="ph ph-youtube-logo" aria-hidden="true"></i>YouTube</a>
+          <a href="https://open.spotify.com/search/2Humans%20Podcast" target="_blank" rel="noopener noreferrer"><i class="ph ph-spotify-logo" aria-hidden="true"></i>Find on Spotify</a>
+          <a href="https://podcasts.apple.com/gb/podcast/2humans-podcast/id1890864116" target="_blank" rel="noopener noreferrer"><i class="ph ph-apple-podcasts-logo" aria-hidden="true"></i>Apple Podcasts</a>
+        </div>
+        </div>
+        <figure class="orbit-art">
+          <svg viewBox="0 0 640 400" aria-hidden="true">
+            <ellipse pathLength="1" cx="320" cy="200" rx="335" ry="104" transform="rotate(-23 320 200)"/>
+            <path pathLength="1" d="M160 256C-35 385 654 256 589 166Q567 149 450 150"/>
+            <circle cx="542" cy="39" r="7"/><circle cx="95" cy="361" r="7"/>
+          </svg>
+          <img src="assets/planets/podcast.webp" alt="">
+        </figure>
+      </section>
+
+      <section class="episodes-section">
+        <h3>Latest episodes</h3>
+        <div id="podcast-cards" data-limit="5" aria-live="polite">
+          <noscript><a href="https://www.youtube.com/@2HumansPodcast/videos">Listen on YouTube</a></noscript>
+        </div>
+        <div class="episode-links">
+          <a class="text-link" href="https://www.youtube.com/@2HumansPodcast/videos" target="_blank" rel="noopener noreferrer">All episodes on YouTube <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="text-link" href="#contact">Suggest a question <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </section>
+    </section>
+    <section class="chapter page-writing" id="writing" aria-labelledby="writing-title">
+      <section class="page-hero">
+        <div class="page-hero-copy">
+          <h2 id="writing-title">I think by<br><em>writing.</em></h2>
+          <p>On <strong>Out-Thinking AI</strong>, I write about technology, public policy and the choices we make about how to live.</p>
+          <a class="text-link" href="https://fedegam.substack.com/" target="_blank" rel="noopener noreferrer">Read on Substack <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <figure class="orbit-art">
+          <svg viewBox="0 0 640 400" aria-hidden="true">
+            <ellipse pathLength="1" cx="320" cy="200" rx="335" ry="104" transform="rotate(-23 320 200)"/>
+            <path pathLength="1" d="M160 256C-35 385 654 256 589 166Q567 149 450 150"/>
+            <circle cx="542" cy="39" r="7"/><circle cx="95" cy="361" r="7"/>
+          </svg>
+          <img src="assets/planets/writing.webp" alt="">
+        </figure>
+      </section>
+
+      <section class="selected-writing">
+        <h3>Five essays to start with</h3>
+        <div class="essay-list">
+          <a href="https://fedegam.substack.com/p/i-will-convince-you-taxes-are-great?r=20m56t" target="_blank" rel="noopener noreferrer"><span>Policy</span><strong>I will convince you taxes are great</strong><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a href="https://fedegam.substack.com/p/who-i-am-and-why-i-write?r=20m56t" target="_blank" rel="noopener noreferrer"><span>Personal</span><strong>Who I am and why I write</strong><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a href="https://fedegam.substack.com/p/the-solar-system-of-life-balancing?r=20m56t" target="_blank" rel="noopener noreferrer"><span>Life</span><strong>The solar system of life</strong><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a href="https://fedegam.substack.com/p/we-broke-the-only-mechanism-we-had?r=20m56t" target="_blank" rel="noopener noreferrer"><span>Systems</span><strong>We broke the only mechanism we had for finding collective truth</strong><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a href="https://fedegam.substack.com/p/peter-thiel-says-competition-is-for?r=20m56t" target="_blank" rel="noopener noreferrer"><span>Ideas</span><strong>Peter Thiel says competition is for losers</strong><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </section>
+      <section class="invite subscribe-panel">
+        <div><h3>Get the next essay</h3>
+          <a class="secondary-link" href="https://fedegam.substack.com/feed">RSS feed <i class="ph ph-rss-simple" aria-hidden="true"></i></a>
+        </div>
+        <form class="subscribe-form" action="https://fedegam.substack.com/subscribe" method="get" target="_blank" rel="noopener">
+          <label class="sr-only" for="subscribe-email">Email address</label>
+          <input id="subscribe-email" class="sub-input" name="email" type="email" required placeholder="Your email address" autocomplete="email">
+          <button class="sub-btn" type="submit">Subscribe <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+          <p class="sub-message" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Let’s <em>talk.</em></h2>
+      <div class="contact-actions">
+        <a class="primary-link" href="https://calendly.com/ucbvfg0-ucl/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute call <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        <a class="primary-link email-link" href="mailto:federico.gambedotti.23@ucl.ac.uk">Email me <i class="ph ph-envelope-simple" aria-hidden="true"></i></a>
+      </div>
+    </section>
+    <!-- CHAPTERS:END -->
+  </main>
+<!-- SITE-FOOTER:START -->
+<footer class="site-footer">
+  <span>© 2026 Federico Gambedotti <span class="footer-location">· London</span></span>
+  <div>
+    <a href="mailto:federico.gambedotti.23@ucl.ac.uk">Email</a>
+    <a href="https://www.linkedin.com/in/federicogambedotti/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://fedegam.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
+    <a href="https://www.youtube.com/@2HumansPodcast" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <button class="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false"><i class="ph ph-sun" aria-hidden="true"></i><i class="ph ph-moon" aria-hidden="true"></i></button>
+  </div>
+</footer>
+<!-- SITE-FOOTER:END -->
+  <script src="planets.js?v=solar7"></script>
+  <script src="script.js?v=solar7"></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About — Federico Gambedotti</title>
   <meta name="description" content="About Federico Gambedotti, a UCL researcher, startup builder, writer, and podcast host.">
-  <meta name="theme-color" content="#173f31">
+  <meta name="theme-color" content="#fff1db">
   <meta property="og:title" content="About — Federico Gambedotti">
   <meta property="og:description" content="About Federico Gambedotti, a UCL researcher, startup builder, writer, and podcast host.">
   <meta property="og:image" content="https://fgambedotti.github.io/assets/social-preview.png">
@@ -15,12 +15,10 @@
   <link rel="canonical" href="https://fgambedotti.github.io/about.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Federico Gambedotti on Substack" href="https://fedegam.substack.com/feed">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Sacramento&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <script>(()=>{const s=localStorage.getItem('fg-theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');})();</script>
-  <link rel="stylesheet" href="style.css?v=20260809">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/icons.css">
+  <script>(()=>{try{if(localStorage.getItem('fg-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}})();</script>
+  <link rel="stylesheet" href="style.css?v=solar7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,56 +41,53 @@
     <li><a href="research.html">Research</a></li>
     <li><a href="building.html">Building</a></li>
     <li><a href="writing.html">Writing</a></li>
-    <li><a href="podcast.html">Podcast</a></li>
-    <li><a class="active" href="about.html">About</a></li>
+    <li><a href="podcast.html" aria-label="2Humans podcast">2Humans</a></li>
+    <li><a class="active" aria-current="page" href="about.html">About</a></li>
+    <li><a class="nav-contact" href="about.html#contact">Let’s talk <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></li>
   </ul>
-  <button class="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false"><i class="ph ph-sun" aria-hidden="true"></i><i class="ph ph-moon" aria-hidden="true"></i></button>
 </nav>
 <!-- SITE-NAV:END -->
   <main id="main-content">
-    <section class="about-hero">
-      <figure><picture><source type="image/webp" srcset="assets/portraits/federico-bio-bust-480.webp 480w, assets/portraits/federico-bio-bust-960.webp 960w" sizes="(max-width: 760px) 100vw, 42vw"><img src="assets/portraits/federico-bio-bust.jpg" alt="Federico Gambedotti" width="1200" height="1803"></picture></figure>
-      <div><span class="page-eyebrow">About</span><h1>I study systems.<br>I try to <em>change them.</em></h1><p>PhD researcher at UCL, startup builder, writer, and co-host of 2Humans. Based in London.</p></div>
-    </section>
-    <section class="editorial-section reveal">
-      <div class="section-label">In brief</div>
-      <div class="section-copy"><h2>Research, writing, and building are one practice.</h2><p>I work at the intersection of energy, equity, and institutional design. Research helps me understand the system; writing makes the questions clearer; building tests whether an idea survives contact with reality.</p><p>I am especially interested in people working across disciplines, and in teams ambitious enough to improve how essential systems serve society.</p></div>
-    </section>
-    <section class="contact-chooser reveal" id="contact">
-      <div class="contact-chooser-heading">
-        <span class="section-label">Start a conversation</span>
-        <h2>What shall we discuss?</h2>
-        <p>Choose the route closest to why you are here. You will get a relevant next step rather than a generic contact form.</p>
+    <section class="page-hero">
+      <div class="page-hero-copy">
+        <h1>I’m <em>Federico.</em></h1>
+        <p>I’m a PhD researcher at UCL in London. I want the time I spend asking questions and building things to make life a little better for the people around me.</p>
+        <a class="text-link" href="https://www.linkedin.com/in/federicogambedotti/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
       </div>
-      <div class="contact-chooser-body">
-        <div class="contact-options" role="tablist" aria-label="Conversation topics">
-          <button type="button" id="contact-tab-research" class="contact-option active" role="tab" tabindex="0" aria-selected="true" aria-controls="contact-detail" data-contact-topic="research"><i class="ph ph-book-open-text" aria-hidden="true"></i><span>Research collaboration</span></button>
-          <button type="button" id="contact-tab-venture" class="contact-option" role="tab" tabindex="-1" aria-selected="false" aria-controls="contact-detail" data-contact-topic="venture"><i class="ph ph-cube" aria-hidden="true"></i><span>Power Haven or investment</span></button>
-          <button type="button" id="contact-tab-podcast" class="contact-option" role="tab" tabindex="-1" aria-selected="false" aria-controls="contact-detail" data-contact-topic="podcast"><i class="ph ph-microphone-stage" aria-hidden="true"></i><span>Podcast or speaking</span></button>
-          <button type="button" id="contact-tab-introduction" class="contact-option" role="tab" tabindex="-1" aria-selected="false" aria-controls="contact-detail" data-contact-topic="introduction"><i class="ph ph-handshake" aria-hidden="true"></i><span>General introduction</span></button>
-        </div>
-        <div class="contact-detail" id="contact-detail" role="tabpanel" aria-labelledby="contact-tab-research" aria-live="polite">
-          <span class="contact-detail-label">Research collaboration</span>
-          <h3>Compare notes on a shared question.</h3>
-          <p>If you work on community energy, energy equity, flexibility, or demand reduction, I would be glad to hear what you are exploring.</p>
-          <div class="contact-actions">
-            <a class="primary-link" href="mailto:federico.gambedotti.23@ucl.ac.uk?subject=Research%20collaboration">Email about research <i class="ph ph-envelope-simple" aria-hidden="true"></i></a>
-            <a class="secondary-link" href="https://calendly.com/ucbvfg0-ucl/30min" target="_blank" rel="noopener noreferrer">Schedule a 20 min call <i class="ph ph-calendar-check" aria-hidden="true"></i></a>
-          </div>
-        </div>
+      <figure class="orbit-art">
+        <svg viewBox="0 0 640 400" aria-hidden="true">
+          <ellipse cx="320" cy="200" rx="335" ry="104" transform="rotate(-23 320 200)"/>
+          <path d="M160 256C-35 385 654 256 589 166Q567 149 450 150"/>
+          <circle cx="542" cy="39" r="7"/><circle cx="95" cy="361" r="7"/>
+        </svg>
+        <picture><source type="image/webp" srcset="assets/portraits/federico-bio-bust-480.webp 480w, assets/portraits/federico-bio-bust-960.webp 960w" sizes="(max-width: 760px) 54vw, 27vw"><img src="assets/portraits/federico-bio-bust.jpg" alt="Federico Gambedotti" width="1200" height="1803"></picture>
+      </figure>
+    </section>
+
+    <section class="about-focus">
+      <h2>Where my time goes</h2>
+      <p>I research <a href="research.html">energy at UCL</a> and build apps and games at <a href="building.html">1610LAB</a>. I also host <a href="podcast.html">2Humans</a> with Ross Horlock and <a href="writing.html">write essays</a> to share what I’m learning.</p>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Let’s <em>talk.</em></h2>
+      <div class="contact-actions">
+        <a class="primary-link" href="https://calendly.com/ucbvfg0-ucl/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute call <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        <a class="primary-link email-link" href="mailto:federico.gambedotti.23@ucl.ac.uk">Email me <i class="ph ph-envelope-simple" aria-hidden="true"></i></a>
       </div>
     </section>
   </main>
   <!-- SITE-FOOTER:START -->
 <footer class="site-footer">
-  <span>© 2026 Federico Gambedotti</span>
+  <span>© 2026 Federico Gambedotti <span class="footer-location">· London</span></span>
   <div>
     <a href="mailto:federico.gambedotti.23@ucl.ac.uk">Email</a>
     <a href="https://www.linkedin.com/in/federicogambedotti/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="https://x.com/FedericoGambed2" target="_blank" rel="noopener noreferrer">X</a>
+    <a href="https://fedegam.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
+    <a href="https://www.youtube.com/@2HumansPodcast" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <button class="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false"><i class="ph ph-sun" aria-hidden="true"></i><i class="ph ph-moon" aria-hidden="true"></i></button>
   </div>
 </footer>
 <!-- SITE-FOOTER:END -->
-  <script src="script.js?v=20260809"></script>
+  <script src="script.js?v=solar7"></script>
 </body>
 </html>

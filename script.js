@@ -11,35 +11,35 @@ const SITE = {
 
 const EPISODE_FALLBACK = [
   {
-    title: 'We can now re-write DNA - but should we?',
-    pubDate: '2026-07-22T16:05:08+00:00',
-    link: 'https://www.youtube.com/watch?v=k9zVT118tqk',
-    thumbnail: 'https://i.ytimg.com/vi/k9zVT118tqk/hqdefault.jpg',
+    "title": "Turning £100 into £10,000 using AI in just 100 days? 🚀💰",
+    "pubDate": "2026-12-21T15:55:40+00:00",
+    "link": "https://www.youtube.com/watch?v=kYl4CLfqzfI",
+    "thumbnail": "https://i.ytimg.com/vi/kYl4CLfqzfI/hqdefault.jpg"
   },
   {
-    title: 'Socialism vs. Capitalism in the Age of AI',
-    pubDate: '2026-07-11T10:02:29+00:00',
-    link: 'https://www.youtube.com/watch?v=nZ54fWnjLBo',
-    thumbnail: 'https://i.ytimg.com/vi/nZ54fWnjLBo/hqdefault.jpg',
+    "title": "Is It Time to Defund the BBC?",
+    "pubDate": "2026-12-17T19:04:47+00:00",
+    "link": "https://www.youtube.com/watch?v=uHKYs383A1M",
+    "thumbnail": "https://i.ytimg.com/vi/uHKYs383A1M/hqdefault.jpg"
   },
   {
-    title: 'The UK Social Media Ban: ban the feed or fix the feed',
-    pubDate: '2026-07-02T16:32:18+00:00',
-    link: 'https://www.youtube.com/watch?v=5ZGwRj9pbCE',
-    thumbnail: 'https://i.ytimg.com/vi/5ZGwRj9pbCE/hqdefault.jpg',
+    "title": "Bryan Johnson’s Longevity Routine: What Does the Science Say?",
+    "pubDate": "2026-12-03T20:21:16+00:00",
+    "link": "https://www.youtube.com/watch?v=P19DV6Ue-o0",
+    "thumbnail": "https://i.ytimg.com/vi/P19DV6Ue-o0/hqdefault.jpg"
   },
   {
-    title: 'Real Science That Sounds Like Sci-Fi: Fly Brains and Organoid Computers',
-    pubDate: '2026-05-26T12:59:09+00:00',
-    link: 'https://www.youtube.com/watch?v=xiQ7OVlptos',
-    thumbnail: 'https://i.ytimg.com/vi/xiQ7OVlptos/hqdefault.jpg',
+    "title": "Is AI Rotting Our Brains? We Looked at the Research",
+    "pubDate": "2026-11-30T18:00:35+00:00",
+    "link": "https://www.youtube.com/watch?v=GsOFIiDL7bQ",
+    "thumbnail": "https://i.ytimg.com/vi/GsOFIiDL7bQ/hqdefault.jpg"
   },
   {
-    title: 'The Future of Energy: fossil fuels vs nuclear vs renewable power',
-    pubDate: '2026-05-13T13:30:10+00:00',
-    link: 'https://www.youtube.com/watch?v=6Of0ZA77T_0',
-    thumbnail: 'https://i.ytimg.com/vi/6Of0ZA77T_0/hqdefault.jpg',
-  },
+    "title": "We Built 4 Games With AI in 24 Hours. Were Any Actually Good?",
+    "pubDate": "2026-11-27T17:00:22+00:00",
+    "link": "https://www.youtube.com/watch?v=4EO1QDnnR6k",
+    "thumbnail": "https://i.ytimg.com/vi/4EO1QDnnR6k/hqdefault.jpg"
+  }
 ];
 
 function escapeHtml(value) {
@@ -75,17 +75,17 @@ function initTheme() {
   const buttons = document.querySelectorAll('.theme-toggle');
   const applyTheme = (theme) => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem('fg-theme', theme);
+    try { localStorage.setItem('fg-theme', theme); } catch { /* Theme still works when storage is blocked. */ }
     const isDark = theme === 'dark';
     buttons.forEach((button) => {
       button.setAttribute('aria-pressed', String(isDark));
       button.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
     });
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = isDark ? '#173f31' : '#f4efe5';
+    if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
   };
 
-  applyTheme(document.documentElement.dataset.theme || 'dark');
+  applyTheme(document.documentElement.dataset.theme || 'light');
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
       applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
@@ -93,43 +93,245 @@ function initTheme() {
   });
 }
 
+// The map, section shortcuts and browser history all use native fragment links.
+function initChapters() {
+  const nav = document.querySelector('.chapter-nav');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let animateModel;
+  function enableModels() {
+    if (reduced.matches || animateModel || !window.createPlanetModels) return;
+    try {
+      animateModel = createPlanetModels(reduced);
+    } catch (error) {
+      console.warn('Using static planet illustrations', error);
+    }
+  }
+  enableModels();
+  reduced.addEventListener('change', enableModels);
+  if (!nav) return;
+
+  const sections = [...nav.querySelectorAll('a')].map(link => {
+    const section = document.getElementById(link.hash.slice(1));
+    return {link, section, art: section.querySelector('.orbit-art')};
+  });
+  const map = sections[0].section;
+  let frame = 0;
+  let current;
+
+  function update() {
+    frame = 0;
+    const height = window.innerHeight;
+    const barHeight = nav.offsetHeight;
+    const marker = barHeight + Math.min(height * .24, 170);
+    const atEnd = window.scrollY + height >= document.documentElement.scrollHeight - 2;
+    let active = sections[0].link;
+    const positions = sections.map(({section, art}) => ({
+      top: section.getBoundingClientRect().top,
+      bounds: art?.getBoundingClientRect()
+    }));
+
+    for (const [i, {link, section, art}] of sections.entries()) {
+      const {top, bounds} = positions[i];
+      if (top <= marker) active = link;
+      if (!art || bounds.top > height || bounds.bottom < 0) continue;
+      section.classList.add('entered');
+      if (reduced.matches) continue;
+      // Only move the illustration, never the copy or interactive targets.
+      const offset = (bounds.top * 2 + bounds.height - height) / (height + bounds.height);
+      const turn = offset * (i % 2 ? 1 : -1);
+      // Grow gently into place, then stay full-size while the heading is in view.
+      const approach = Math.max(0, (bounds.top - height * .32) / (height * .68));
+      art.style.setProperty('--scale', (1 - .24 * approach ** 2).toFixed(3));
+      art.style.setProperty('--drift', (offset * 13).toFixed(1) + 'px');
+      art.style.setProperty('--turn', (turn * 22).toFixed(1) + 'deg');
+      art.style.setProperty('--tilt', (-turn * 8).toFixed(1) + 'deg');
+    }
+    if (!reduced.matches && positions[0].top > -map.offsetHeight) {
+      map.style.setProperty('--departure', Math.max(0, -positions[0].top / map.offsetHeight).toFixed(3));
+    }
+    // On tall screens Writing and Contact can share the same final scroll position.
+    if (atEnd) {
+      const target = sections.findIndex(({link}) => link.hash === location.hash);
+      active = target >= 0 && positions[target].top >= barHeight - 2
+        ? sections[target].link
+        : sections[sections.length - 1].link;
+    }
+    if (current !== active) {
+      current?.removeAttribute('aria-current');
+      active.setAttribute('aria-current', 'location');
+      current = active;
+    }
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, {passive: true});
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pageshow', schedule);
+  reduced.addEventListener('change', schedule);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.querySelector('main'));
+  update();
+  initPlanetZoom(map, nav, reduced, update, (...args) => animateModel(...args));
+}
+
+// The same two camera moves play in opposite directions from the map and back.
+function initPlanetZoom(map, nav, reduced, update, animateModel) {
+  if (!Element.prototype.animate || !window.DOMMatrixReadOnly) return;
+  const root = document.documentElement;
+  const back = nav.querySelector('[href="#map"]');
+  let flight;
+  map.addEventListener('click', travel);
+  back.addEventListener('click', travel);
+
+  async function travel(event) {
+    if (reduced.matches || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+
+    const reverse = event.currentTarget === back;
+    const link = reverse ? nav.querySelector('[aria-current]') : event.target.closest('.planet');
+    if (!link || link.hash === '#map') return;
+    const section = document.getElementById(link.hash.slice(1));
+    const mapArt = map.querySelector('.planet[href="' + link.hash + '"] :is(canvas,img)');
+    const chapterArt = section?.querySelector('.orbit-art :is(canvas,img)');
+    if (!mapArt || !chapterArt || !mapArt.offsetWidth || !chapterArt.offsetWidth) return;
+    const [source, destination] = reverse ? [chapterArt, mapArt] : [mapArt, chapterArt];
+    const target = reverse ? map : section;
+    const hash = '#' + target.id;
+
+    event.preventDefault();
+    flight?.abort();
+    const controller = new AbortController();
+    flight = controller;
+    const {signal} = controller;
+    const cancel = () => controller.abort();
+    const cover = document.createElement('div');
+    cover.className = 'planet-zoom';
+    cover.setAttribute('aria-hidden', 'true');
+    const planet = cover.appendChild(source.cloneNode());
+    planet.removeAttribute('class');
+    const animations = [];
+    let finishModel;
+    const play = (element, frames, duration, easing) => {
+      const animation = element.animate(frames, {duration, easing, fill:'forwards'});
+      animations.push(animation);
+      return animation;
+    };
+
+    // Match the live rotation, hover scale and scroll drift at both ends.
+    const size = Math.min(innerWidth * .72, innerHeight * .63, 560);
+    const pose = image => {
+      const rect = image.getBoundingClientRect();
+      const style = getComputedStyle(image);
+      const matrix = new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform);
+      const angle = (parseFloat(style.rotate) || 0) + Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
+      const scale = parseFloat(style.width) * Math.hypot(matrix.a, matrix.b) / size;
+      return `translate(${rect.left + rect.width / 2}px, ${rect.top + rect.height / 2}px) rotate(${angle}deg) scale(${scale})`;
+    };
+    const cleanup = () => {
+      animations.forEach(animation => animation.cancel());
+      cover.remove();
+      source.classList.remove('in-transit');
+      destination.classList.remove('in-transit');
+      root.classList.remove('zooming');
+      flight = null;
+      finishModel?.();
+    };
+    signal.addEventListener('abort', cleanup, {once:true});
+    for (const type of ['wheel', 'touchmove', 'pointerdown', 'keydown', 'resize', 'pagehide']) {
+      window.addEventListener(type, cancel, {signal, passive:true});
+    }
+    reduced.addEventListener('change', cancel, {signal});
+
+    try {
+      const bounds = map.getBoundingClientRect();
+      const point = mapArt.getBoundingClientRect();
+      const origin = `${point.left + point.width / 2 - bounds.left}px ${point.top + point.height / 2 - bounds.top}px`;
+      const spin = point.left < innerWidth / 2 ? 18 : -18;
+      const near = `translate(${root.clientWidth / 2}px, ${innerHeight * .46}px) rotate(${spin}deg) scale(1)`;
+      const surface = getComputedStyle(document.body).backgroundColor;
+      const start = pose(source);
+      const outOfView = reverse && source.getBoundingClientRect().bottom < nav.offsetHeight;
+      const [depart, arrive] = reverse ? [500, 440] : [390, 550];
+      planet.style.width = size + 'px';
+      planet.style.aspectRatio = getComputedStyle(source).aspectRatio;
+      document.body.append(cover);
+      root.classList.add('zooming');
+      source.classList.add('in-transit');
+      destination.classList.add('in-transit');
+      if (source instanceof HTMLCanvasElement) {
+        finishModel = animateModel(source, planet, reverse, depart + arrive);
+      }
+
+      const scales = ['scale(1)', 'scale(1.45)'];
+      const header = document.querySelector('.home-nav');
+      if (!reverse) play(header, {opacity:[1, 0]}, depart * .45, 'ease-out');
+      const zoom = !reverse && play(map, {transformOrigin:[origin, origin], transform:scales}, depart, 'ease-in-out');
+      play(cover, {backgroundColor:['transparent', surface]}, depart * .9, 'ease-in-out');
+      // When the reader is deep in a list, bring the planet back from just above the viewport.
+      const departure = outOfView
+        ? {transform:[`translate(${root.clientWidth / 2}px, 0px) scale(.3)`, near], opacity:[0, 1]}
+        : {transform:[start, near]};
+      await play(planet, departure, depart, 'cubic-bezier(.36,0,.24,1)').finished;
+      if (signal.aborted) return;
+
+      if (zoom) zoom.cancel();
+      if (!reverse) section.classList.remove('entered');
+      if (location.hash !== hash) location.hash = hash;
+      target.scrollIntoView({behavior:'instant'});
+      update();
+      const end = pose(destination);
+      if (reverse) {
+        play(header, {opacity:[0, 0, 1]}, arrive, 'ease-in');
+        play(map, {transformOrigin:[origin, origin], transform:scales.reverse()}, arrive, 'ease-out');
+      }
+      play(cover, {backgroundColor:[surface, 'transparent']}, arrive * .85, 'ease-out');
+      await play(planet, {transform:[near, end]}, arrive, 'cubic-bezier(.5,0,.15,1)').finished;
+    } catch (error) {
+      if (!signal.aborted) {
+        console.warn('Planet animation unavailable', error);
+        location.hash = hash;
+        target.scrollIntoView({behavior:'instant'});
+      }
+    } finally {
+      cancel();
+    }
+  }
+}
+
 function initMobileNav() {
   const toggle = document.querySelector('.nav-toggle');
   const links = document.querySelector('.nav-links');
-  if (!toggle || !links) return;
+  const nav = document.querySelector('.site-nav');
+  if (!toggle || !links || !nav) return;
+  document.documentElement.dataset.navReady = '';
+  const compact = window.matchMedia('(max-width: 960px)');
 
-  const close = () => {
+  const close = (restoreFocus = false) => {
+    const wasOpen = links.classList.contains('open');
     links.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+    if (restoreFocus && wasOpen) toggle.focus();
   };
-
+  close();
   toggle.addEventListener('click', () => {
     const open = links.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
-  links.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+  links.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => close()));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') close();
+    if (event.key === 'Escape') close(true);
   });
-}
-
-function initScrollReveal() {
-  const targets = document.querySelectorAll('.reveal, .stagger-children');
-  if (!targets.length) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    targets.forEach((target) => target.classList.add('is-visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -35px' });
-
-  targets.forEach((target) => observer.observe(target));
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target)) close();
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!nav.contains(event.target)) close();
+  });
+  compact.addEventListener('change', () => close());
 }
 
 function initSubscribe() {
@@ -150,84 +352,7 @@ function initSubscribe() {
   });
 }
 
-const CONTACT_TOPICS = {
-  research: {
-    label: 'Research collaboration',
-    title: 'Compare notes on a shared question.',
-    copy: 'If you work on community energy, energy equity, flexibility, or demand reduction, I would be glad to hear what you are exploring.',
-    subject: 'Research collaboration',
-    action: 'Email about research',
-  },
-  venture: {
-    label: 'Power Haven or investment',
-    title: 'Explore whether we should build together.',
-    copy: 'I am speaking with energy operators, investors, technical collaborators, and potential partners interested in Power Haven.',
-    subject: 'Power Haven conversation',
-    action: 'Email about Power Haven',
-  },
-  podcast: {
-    label: 'Podcast or speaking',
-    title: 'Bring a difficult question to the table.',
-    copy: 'For podcast ideas, guest suggestions, panels, or speaking invitations, send the topic, audience, and intended format.',
-    subject: 'Podcast or speaking invitation',
-    action: 'Send an invitation',
-  },
-  introduction: {
-    label: 'General introduction',
-    title: 'Start with a short conversation.',
-    copy: 'If none of the other routes quite fits, tell me what you are working on and why you think we should know one another.',
-    subject: 'Introduction',
-    action: 'Introduce yourself',
-  },
-};
-
-function initContactChooser() {
-  const chooser = document.querySelector('.contact-chooser');
-  if (!chooser) return;
-  const options = [...chooser.querySelectorAll('[data-contact-topic]')];
-  const detail = chooser.querySelector('.contact-detail');
-  if (!options.length || !detail) return;
-
-  const render = (topic) => {
-    const content = CONTACT_TOPICS[topic];
-    if (!content) return;
-    options.forEach((option) => {
-      const selected = option.dataset.contactTopic === topic;
-      option.classList.toggle('active', selected);
-      option.setAttribute('aria-selected', String(selected));
-      option.setAttribute('tabindex', selected ? '0' : '-1');
-    });
-    const selectedOption = options.find((option) => option.dataset.contactTopic === topic);
-    if (selectedOption?.id) detail.setAttribute('aria-labelledby', selectedOption.id);
-    const subject = encodeURIComponent(content.subject);
-    detail.innerHTML = `
-      <span class="contact-detail-label">${content.label}</span>
-      <h3>${content.title}</h3>
-      <p>${content.copy}</p>
-      <div class="contact-actions">
-        <a class="primary-link" href="mailto:federico.gambedotti.23@ucl.ac.uk?subject=${subject}">${content.action} <i class="ph ph-envelope-simple" aria-hidden="true"></i></a>
-        <a class="secondary-link" href="https://calendly.com/ucbvfg0-ucl/30min" target="_blank" rel="noopener noreferrer">Schedule a 20 min call <i class="ph ph-calendar-check" aria-hidden="true"></i></a>
-      </div>`;
-  };
-
-  options.forEach((option, index) => {
-    option.addEventListener('click', () => render(option.dataset.contactTopic));
-    option.addEventListener('keydown', (event) => {
-      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      const direction = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1;
-      const next = event.key === 'Home'
-        ? options[0]
-        : event.key === 'End'
-          ? options[options.length - 1]
-          : options[(index + direction + options.length) % options.length];
-      next.focus();
-      render(next.dataset.contactTopic);
-    });
-  });
-}
-
-function episodeCard(item) {
+function episodeCard(item, heading) {
   const videoId = getYouTubeId(item.link || item.guid);
   const link = item.link || item.url || `https://www.youtube.com/playlist?list=${SITE.youtubePlaylistId}`;
   const image = item.thumbnail || (videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : '');
@@ -241,7 +366,7 @@ function episodeCard(item) {
         <span class="episode-play"><i class="ph ph-play" aria-hidden="true"></i></span>
       </div>
       <div class="episode-copy">
-        <h3 class="episode-title">${title}</h3>
+        <${heading} class="episode-title">${title}</${heading}>
         <span class="episode-date">${date}</span>
       </div>
     </a>
@@ -252,6 +377,11 @@ async function loadPodcastCards() {
   const container = document.getElementById('podcast-cards');
   if (!container) return;
   const limit = Number(container.dataset.limit || 5);
+  const heading = container.closest('.chapter') ? 'h4' : 'h3';
+  const render = items => items.slice(0, limit).map(item => episodeCard(item, heading)).join('');
+  // Lay out the episode list before the browser jumps to Writing or Contact.
+  const initial = render(EPISODE_FALLBACK);
+  container.innerHTML = initial;
 
   const loadItems = async (url) => {
     const response = await fetch(url, { cache: 'no-store' });
@@ -261,19 +391,14 @@ async function loadPodcastCards() {
     return data.items;
   };
 
-  try {
-    const items = await loadItems(SITE.podcastData);
-    container.innerHTML = items.slice(0, limit).map(episodeCard).join('');
-    return;
-  } catch {
-    // File previews cannot always fetch local JSON, so retain a network fallback.
-  }
-
-  try {
-    const items = await loadItems(SITE.youtubeFeedProxy);
-    container.innerHTML = items.slice(0, limit).map(episodeCard).join('');
-  } catch {
-    container.innerHTML = EPISODE_FALLBACK.slice(0, limit).map(episodeCard).join('');
+  for (const url of [SITE.podcastData, SITE.youtubeFeedProxy]) {
+    try {
+      const updated = render(await loadItems(url));
+      if (updated !== initial) container.innerHTML = updated;
+      return;
+    } catch {
+      // Keep the built-in list if neither source is available.
+    }
   }
 }
 
@@ -428,9 +553,8 @@ function initWaitlistForms(root = document) {
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initMobileNav();
-  initScrollReveal();
+  initChapters();
   initSubscribe();
-  initContactChooser();
   loadPodcastCards();
   loadPublicPortfolio();
 });

@@ -1,0 +1,30 @@
+/* Phosphor Icons 2.1.1 • regular subset • see phosphor-LICENSE.txt */
+@font-face {
+  font-family: Phosphor;
+  src: url('phosphor.woff2') format('woff2');
+  font-display: block;
+}
+.ph {
+  font: normal 1em/1 Phosphor;
+  display: inline-block;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+.ph-apple-podcasts-logo::before { content: "\eb96"; }
+.ph-arrow-right::before { content: "\e06c"; }
+.ph-arrow-up-right::before { content: "\e092"; }
+.ph-book-open-text::before { content: "\e8f2"; }
+.ph-calendar-check::before { content: "\e712"; }
+.ph-cube::before { content: "\e1da"; }
+.ph-envelope-simple::before { content: "\e218"; }
+.ph-handshake::before { content: "\e582"; }
+.ph-list::before { content: "\e2f0"; }
+.ph-microphone-stage::before { content: "\e75c"; }
+.ph-moon::before { content: "\e330"; }
+.ph-pen-nib::before { content: "\e3ac"; }
+.ph-play::before { content: "\e3d0"; }
+.ph-plus::before { content: "\e3d4"; }
+.ph-rss-simple::before { content: "\e402"; }
+.ph-spotify-logo::before { content: "\e66e"; }
+.ph-sun::before { content: "\e472"; }
+.ph-youtube-logo::before { content: "\e4fc"; }

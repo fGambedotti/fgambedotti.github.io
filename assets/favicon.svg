@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" fill="#f7f5f0" stroke="#1d4e3a" stroke-width="2"/>
-  <text x="32" y="39" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#0f0e0c">FG</text>
+  <rect width="64" height="64" rx="12" fill="#fff1db"/>
+  <g stroke="#b83b10" stroke-width="2.8" fill="none" transform="rotate(-26 32 32)">
+    <ellipse cx="32" cy="32" rx="32" ry="10"/>
+    <circle cx="32" cy="32" r="20" fill="#fff1db"/>
+    <ellipse cx="32" cy="32" rx="9" ry="20"/>
+    <path d="M12 32h40M15 22h34M15 42h34"/>
+    <circle cx="58" cy="26.2" r="2" fill="#b83b10"/>
+  </g>
 </svg>
