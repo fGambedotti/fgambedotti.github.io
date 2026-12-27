@@ -82,7 +82,7 @@ function initTheme() {
       button.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
     });
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
+    if (meta) meta.content = getComputedStyle(document.body).getPropertyValue('--surface').trim();
   };
 
   applyTheme(document.documentElement.dataset.theme || 'light');
@@ -250,7 +250,9 @@ function initPlanetZoom(map, nav, reduced, update, animateModel) {
       const origin = `${point.left + point.width / 2 - bounds.left}px ${point.top + point.height / 2 - bounds.top}px`;
       const spin = point.left < innerWidth / 2 ? 18 : -18;
       const near = `translate(${root.clientWidth / 2}px, ${innerHeight * .46}px) rotate(${spin}deg) scale(1)`;
-      const surface = getComputedStyle(document.body).backgroundColor;
+      const sand = getComputedStyle(document.body).backgroundColor;
+      const tint = getComputedStyle(section).backgroundColor;
+      const [from, to] = reverse ? [tint, sand] : [sand, tint];
       const start = pose(source);
       const outOfView = reverse && source.getBoundingClientRect().bottom < nav.offsetHeight;
       const [depart, arrive] = reverse ? [500, 440] : [390, 550];
@@ -268,7 +270,7 @@ function initPlanetZoom(map, nav, reduced, update, animateModel) {
       const header = document.querySelector('.home-nav');
       if (!reverse) play(header, {opacity:[1, 0]}, depart * .45, 'ease-out');
       const zoom = !reverse && play(map, {transformOrigin:[origin, origin], transform:scales}, depart, 'ease-in-out');
-      play(cover, {backgroundColor:['transparent', surface]}, depart * .9, 'ease-in-out');
+      play(cover, {backgroundColor:['transparent', from, to], offset:[0, .76, 1]}, depart, 'ease-in-out');
       // When the reader is deep in a list, bring the planet back from just above the viewport.
       const departure = outOfView
         ? {transform:[`translate(${root.clientWidth / 2}px, 0px) scale(.3)`, near], opacity:[0, 1]}
@@ -286,7 +288,7 @@ function initPlanetZoom(map, nav, reduced, update, animateModel) {
         play(header, {opacity:[0, 0, 1]}, arrive, 'ease-in');
         play(map, {transformOrigin:[origin, origin], transform:scales.reverse()}, arrive, 'ease-out');
       }
-      play(cover, {backgroundColor:[surface, 'transparent']}, arrive * .85, 'ease-out');
+      play(cover, {backgroundColor:[to, 'transparent']}, arrive * .85, 'ease-out');
       await play(planet, {transform:[near, end]}, arrive, 'cubic-bezier(.5,0,.15,1)').finished;
     } catch (error) {
       if (!signal.aborted) {

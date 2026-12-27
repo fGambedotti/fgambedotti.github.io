@@ -7,6 +7,10 @@
 :root {
   color-scheme: light;
   --surface: #fff1db;
+  --research: #fff9ed;
+  --building: #ffe7d1;
+  --podcast: #edf1e6;
+  --writing: #f9e6df;
   --ink: #3e180f;
   --accent: #b83b10;
   --on-accent: white;
@@ -16,6 +20,10 @@
 :root[data-theme=dark] {
   color-scheme: dark;
   --surface: #24120f;
+  --research: #2c211c;
+  --building: #39201a;
+  --podcast: #222720;
+  --writing: #322023;
   --ink: #fff1db;
   --accent: #ff9562;
   --on-accent: #291209;
@@ -106,6 +114,14 @@ html:not([data-theme=dark]) .ph-sun,[data-theme=dark] .ph-moon {display:none}
 .planet i {font-size:.87em; vertical-align:-.05em; transition:translate .24s}
 .planet:focus-visible {outline:none; color:var(--accent)}
 .planet:focus-visible span {outline:3px solid; outline-offset:4px}
+.scroll-cue {
+  position:absolute; bottom:max(4px,calc(5cqh - 22px)); left:50%; translate:-50% 0;
+  display:flex; align-items:center; gap:.4em; min-height:44px; padding-inline:.8em;
+  color:var(--accent); white-space:nowrap;
+  font-size:clamp(14px,1.18cqw,19px); font-weight:650; letter-spacing:-.025em;
+}
+.scroll-cue i {rotate:90deg; font-size:1.15em; -webkit-text-stroke:.04em}
+.scroll-cue:hover {color:var(--ink)}
 
 @media (min-aspect-ratio:17/10) {
   .home-main {width:min(100%,182svh,2000px); min-width:min(100%,880px)}
@@ -263,9 +279,14 @@ details[open] summary i {transform:rotate(45deg)}
   .footer-location {display:none}
 }
 /* The map opens into four linked sections, each with its own address. */
+.page-research,.chapter-nav:has([href="#research"][aria-current]) {--surface:var(--research)}
+.page-building,.chapter-nav:has([href="#building"][aria-current]) {--surface:var(--building)}
+.page-podcast,.chapter-nav:has([href="#podcast"][aria-current]) {--surface:var(--podcast)}
+.page-writing,.chapter-nav:has([href="#writing"][aria-current]) {--surface:var(--writing)}
 .home-page {--bar:clamp(64px,5.3vw,82px)}
 .chapter-nav {
   position:sticky; top:0; z-index:5; background:var(--surface);
+  transition:background-color .28s ease;
   box-shadow:inset 0 -1px var(--rule), inset 0 1px var(--rule)
 }
 .chapter-nav > div {
@@ -284,14 +305,25 @@ details[open] summary i {transform:rotate(45deg)}
 }
 .chapter-nav [aria-current] {color:var(--accent)}
 .chapter-nav [aria-current]::after {transform:scaleX(1)}
-.chapter,.home-page .contact {width:var(--width); margin:auto; scroll-margin-top:var(--bar)}
-.chapter {padding-block:clamp(26px,3.2vw,60px) clamp(36px,4vw,70px)}
-.chapter + section {border-top:1px solid var(--rule)}
+.chapter,.home-page .contact {scroll-margin-top:var(--bar)}
+.chapter {
+  background:var(--surface);
+  padding-inline:max(0px, (100% - var(--width)) / 2);
+  padding-block:clamp(26px,3.2vw,60px) clamp(36px,4vw,70px);
+}
 .chapter .page-hero {padding-top:0; padding-bottom:clamp(34px,4vw,64px)}
 .chapter .page-hero:only-child {padding-bottom:0}
 .chapter .orbit-art svg {overflow:visible}
-.home-page .contact {padding-block:clamp(52px,7vw,114px)}
-.home-page .contact h2 {font-size:clamp(56px,8vw,128px)}
+.home-page .contact {
+  width:var(--width); margin:auto; padding-block:clamp(52px,7vw,114px);
+  flex-direction:column; text-align:center; gap:clamp(28px,3vw,48px);
+}
+.home-page .contact h2 {
+  font-size:clamp(32px,5.6vw,90px); letter-spacing:-.06em; line-height:1.04;
+  text-wrap:balance;
+}
+.home-page .contact h2 em {display:block}
+.home-page .contact h2 span {white-space:nowrap}
 .home-page :is(.chapter,.contact) a {scroll-margin-top:calc(var(--bar) + 10px)}
 @media(max-width:700px) {
   .home-page {--bar:55px}
@@ -322,6 +354,8 @@ details[open] summary i {transform:rotate(45deg)}
   }
   @keyframes draw {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
   @keyframes arrive {from {opacity:0; translate:0 12px} to {opacity:1; translate:0 0}}
+  @keyframes nudge {50% {translate:0 4px}}
+  .scroll-cue i {animation:nudge 1.15s ease-in-out 1s 2}
   .home-main .sky path:not(.trail) {stroke-dasharray:1; animation:draw 1.65s cubic-bezier(.15,.55,.25,1) both}
   .home-main .intro {animation:arrive .65s ease-out both}
   .chapter .orbit-art :is(img,.planet-model) {transform:translateY(var(--drift,0px)) rotate(var(--turn,0deg)) scale(var(--scale,1))}

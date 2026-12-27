@@ -45,7 +45,10 @@ async function homeChapters() {
   const about = await readFile('about.html', 'utf8');
   const contact = about.match(/<section class="contact"[^>]*>[\s\S]*?<\/section>/)?.[0];
   if (!contact) throw new Error('Missing About contact section');
-  return ['<!-- CHAPTERS:START -->', ...chapters, '    ' + contact, '    <!-- CHAPTERS:END -->'].join('\n');
+  // Echo the opening question on the homepage while sharing About's contact actions.
+  const closing = contact.replace(/<h2 id="contact-title">.*?<\/h2>/,
+    '<h2 id="contact-title">What makes <span>a better future?</span> <em>Let’s figure <span>it out together.</span></em></h2>');
+  return ['<!-- CHAPTERS:START -->', ...chapters, '    ' + closing, '    <!-- CHAPTERS:END -->'].join('\n');
 }
 
 for (const [file, activePage] of Object.entries(pages)) {
