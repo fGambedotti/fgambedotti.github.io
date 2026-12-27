@@ -60,3 +60,18 @@ test('touch scroll cancellation releases the model and preserves keyboard naviga
   assert.equal(state.vy, 0);
   assert.equal(send('click', 50, 50, 0), false);
 });
+
+test('each section planet links home on both the map and its standalone page', async () => {
+  const home = await readFile('index.html', 'utf8');
+  for (const id of ['research', 'building', 'podcast', 'writing']) {
+    const page = await readFile(id + '.html', 'utf8');
+    const chapter = home.split('class="chapter page-' + id + '"')[1].split('</figure>')[0];
+    for (const [html, href] of [[chapter, '#map'], [page, 'index.html#map']]) {
+      const link = html.match(/<a class="planet-return" href="([^"]+)" aria-label="([^"]+)"[^>]*><img src="([^"]+)"/);
+      assert.ok(link, id + ' is missing its return link');
+      assert.equal(link[1], href);
+      assert.match(link[2], /Back to the map/);
+      assert.equal(link[3], 'assets/planets/' + id + '.webp');
+    }
+  }
+});

@@ -39,6 +39,7 @@ async function homeChapters() {
       .replace(/<(\/?)h2>/g, '<$1h3>')
       .replace('<h1>', '<h2 id="' + name + '-title">').replace('</h1>', '</h2>')
       .replace(/<(ellipse|path) /g, '<$1 pathLength="1" ')
+      .replace('href="index.html#map"', 'href="#map"')
       .replaceAll('href="about.html#contact"', 'href="#contact"');
     chapters.push('    <section class="chapter page-' + name + '" id="' + name +
       '" aria-labelledby="' + name + '-title">\n      ' + content.replace(/\n(?=.)/g, '\n  ') + '\n    </section>');

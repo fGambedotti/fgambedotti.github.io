@@ -166,8 +166,10 @@ html:not([data-theme=dark]) .ph-sun,[data-theme=dark] .ph-moon {display:none}
 .page-hero :is(h1,h2) {font-size:clamp(46px,5.9vw,95px); line-height:.93; letter-spacing:-.063em; font-weight:820}
 .page-hero p {max-width:44ch; margin:clamp(21px,1.52vw,28px) 0 .62em; font-size:clamp(18px,1.7vw,28px); line-height:1.23; font-weight:590; text-wrap:pretty; letter-spacing:-.038em}
 .orbit-art {position:relative; isolation:isolate; aspect-ratio:1.6; display:grid; place-items:center}
-.orbit-art :is(img,.planet-model) {width:54%; aspect-ratio:1}
-.page-building .orbit-art :is(img,.planet-model) {aspect-ratio:1.1; width:59%}
+.planet-return {width:54%; display:block; border-radius:50%}
+.page-building .planet-return {width:59%}
+.planet-return :is(img,.planet-model) {width:100%; aspect-ratio:1}
+.page-building .planet-return :is(img,.planet-model) {aspect-ratio:1.1}
 .orbit-art picture {width:55%}
 .orbit-art picture img {border-radius:50%; width:100%; height:auto; object-fit:cover; object-position:50% 20%}
 .text-link,.secondary-link,.platform-links a {
@@ -341,7 +343,7 @@ details[open] summary i {transform:rotate(45deg)}
     user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
   }
   .planet-model:active {cursor:grabbing}
-  .planet:has(.planet-model) {-webkit-user-drag:none}
+  :is(.planet,.planet-return):has(.planet-model) {-webkit-user-drag:none}
   .planet-model + img {display:none}
   html:has(.home-page):not(.zooming) {scroll-behavior:smooth}
   .zooming .home-page main {overflow:clip}

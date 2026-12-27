@@ -108,7 +108,20 @@ function initChapters() {
   }
   enableModels();
   reduced.addEventListener('change', enableModels);
-  if (!nav) return;
+  if (!nav) {
+    // A standalone page hands its visible planet position to the map on navigation.
+    const link = document.querySelector('.planet-return');
+    link?.addEventListener('click', event => {
+      if (!canZoom(event, reduced)) return;
+      const art = link.querySelector('canvas,img');
+      const {left, top, width, height} = art.getBoundingClientRect();
+      const id = location.pathname.split('/').pop().replace(/\.html$/, '');
+      try {
+        sessionStorage.setItem('planet-return', JSON.stringify({id, left, top, width, height, time:Date.now()}));
+      } catch { /* The ordinary link still opens the map. */ }
+    });
+    return;
+  }
 
   const sections = [...nav.querySelectorAll('a')].map(link => {
     const section = document.getElementById(link.hash.slice(1));
@@ -176,31 +189,53 @@ function initChapters() {
   initPlanetZoom(map, nav, reduced, update, (...args) => animateModel(...args));
 }
 
+function canZoom(event, reduced) {
+  return !reduced.matches && !event.defaultPrevented && event.button === 0 &&
+    !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey;
+}
+
 // The same two camera moves play in opposite directions from the map and back.
 function initPlanetZoom(map, nav, reduced, update, animateModel) {
   if (!Element.prototype.animate || !window.DOMMatrixReadOnly) return;
   const root = document.documentElement;
   const back = nav.querySelector('[href="#map"]');
   let flight;
-  map.addEventListener('click', travel);
-  back.addEventListener('click', travel);
+  map.addEventListener('click', navigate);
+  back.addEventListener('click', navigate);
+  for (const link of document.querySelectorAll('.chapter .planet-return')) {
+    link.addEventListener('click', navigate);
+  }
 
-  async function travel(event) {
-    if (reduced.matches || event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  function navigate(event) {
+    if (!canZoom(event, reduced)) return;
+    const reverse = event.currentTarget !== map;
+    // Two sections can be visible at once. Only the arrow follows the highlighted tab.
+    const section = event.currentTarget.closest('.chapter');
+    const link = event.currentTarget === back ? nav.querySelector('[aria-current]') : event.target.closest('.planet');
+    const id = section?.id || link?.hash.slice(1);
+    if (id && id !== 'map') travel(id, reverse, event);
+  }
 
-    const reverse = event.currentTarget === back;
-    const link = reverse ? nav.querySelector('[aria-current]') : event.target.closest('.planet');
-    if (!link || link.hash === '#map') return;
-    const section = document.getElementById(link.hash.slice(1));
-    const mapArt = map.querySelector('.planet[href="' + link.hash + '"] :is(canvas,img)');
-    const chapterArt = section?.querySelector('.orbit-art :is(canvas,img)');
+  let entry;
+  try {
+    entry = JSON.parse(sessionStorage.getItem('planet-return'));
+    sessionStorage.removeItem('planet-return');
+  } catch { /* No position available. */ }
+  if (entry && !reduced.matches && location.hash === '#map' && Date.now() - entry.time < 10000 &&
+      document.getElementById(entry.id)?.matches('.chapter')) {
+    travel(entry.id, true, null, entry);
+  }
+
+  async function travel(id, reverse, event, entry) {
+    const section = document.getElementById(id);
+    const mapArt = map.querySelector('.planet[href="#' + id + '"] :is(canvas,img)');
+    const chapterArt = section?.querySelector('.planet-return :is(canvas,img)');
     if (!mapArt || !chapterArt || !mapArt.offsetWidth || !chapterArt.offsetWidth) return;
     const [source, destination] = reverse ? [chapterArt, mapArt] : [mapArt, chapterArt];
     const target = reverse ? map : section;
     const hash = '#' + target.id;
 
-    event.preventDefault();
+    event?.preventDefault();
     flight?.abort();
     const controller = new AbortController();
     flight = controller;
@@ -253,7 +288,9 @@ function initPlanetZoom(map, nav, reduced, update, animateModel) {
       const sand = getComputedStyle(document.body).backgroundColor;
       const tint = getComputedStyle(section).backgroundColor;
       const [from, to] = reverse ? [tint, sand] : [sand, tint];
-      const start = pose(source);
+      const start = entry
+        ? `translate(${entry.left + entry.width / 2}px, ${entry.top + entry.height / 2}px) rotate(0deg) scale(${entry.width / size})`
+        : pose(source);
       const outOfView = reverse && source.getBoundingClientRect().bottom < nav.offsetHeight;
       const [depart, arrive] = reverse ? [500, 440] : [390, 550];
       planet.style.width = size + 'px';
@@ -270,7 +307,7 @@ function initPlanetZoom(map, nav, reduced, update, animateModel) {
       const header = document.querySelector('.home-nav');
       if (!reverse) play(header, {opacity:[1, 0]}, depart * .45, 'ease-out');
       const zoom = !reverse && play(map, {transformOrigin:[origin, origin], transform:scales}, depart, 'ease-in-out');
-      play(cover, {backgroundColor:['transparent', from, to], offset:[0, .76, 1]}, depart, 'ease-in-out');
+      play(cover, {backgroundColor:[entry ? from : 'transparent', from, to], offset:[0, .76, 1]}, depart, 'ease-in-out');
       // When the reader is deep in a list, bring the planet back from just above the viewport.
       const departure = outOfView
         ? {transform:[`translate(${root.clientWidth / 2}px, 0px) scale(.3)`, near], opacity:[0, 1]}

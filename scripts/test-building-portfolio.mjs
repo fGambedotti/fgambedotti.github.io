@@ -55,7 +55,8 @@ test('Building features only 1610LAB with direct contact and no portfolio feed',
   assert.match(main, /class="text-link" href="https:\/\/1610lab\.pages\.dev\/"[^>]*>Explore 1610LAB/);
   assert.match(html, /class="nav-contact" href="about\.html#contact"/);
   assert.doesNotMatch(html, /power[- ]haven|product-portfolio|waitlist-form|Side projects/i);
-  assert.equal((main.match(/<a /g) || []).length, 1);
+  assert.deepEqual([...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]),
+    ['https://1610lab.pages.dev/', 'index.html#map']);
 });
 
 test('dormant portfolio waitlists begin disabled and fabricated voting is gone', () => {

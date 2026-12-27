@@ -15,7 +15,7 @@ The site is intentionally framework-free: HTML, CSS, and vanilla JavaScript only
 
 Inter and a subset of Phosphor Icons are served locally with their licences in `assets/fonts/`.
 
-The homepage and standalone sections use `planets.js` to draw four rotating 3D models with one shared WebGL 2 renderer. `script.js` handles the two-way zoom between the map and the active chapter. Hovering tilts the models, dragging spins them and a click opens a section. Vertical touch swipes scroll the page. The original WebP illustrations remain available without WebGL or JavaScript. Reduced motion disables the spins and zooms.
+The homepage and standalone sections use `planets.js` to draw four rotating 3D models with one shared WebGL 2 renderer. Hovering tilts a planet and dragging spins it. Clicking or tapping a map planet opens its section. Clicking the section planet or the back arrow reverses the zoom. Vertical touch swipes scroll the page. The original WebP illustrations and links work without WebGL or JavaScript. Reduced motion disables the spins and zooms.
 
 ## Local preview
 
