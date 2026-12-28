@@ -49,7 +49,7 @@ The `Update podcast feed` GitHub Action runs daily and commits `data/podcast.jso
 
 ### Building portfolio
 
-Building currently features only 1610LAB. Its content is static, with a direct link to https://1610lab.pages.dev/. The previous Orbit integration and fallback data are retained for future use. Leave the portfolio container out of the page to keep that feed inactive.
+Building currently features only 1610LAB. Its content is static, with a direct link to https://1610lab.com/. The previous Orbit integration and fallback data are retained for future use. Leave the portfolio container out of the page to keep that feed inactive.
 
 ## Content principles
 

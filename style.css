@@ -167,6 +167,7 @@ html:not([data-theme=dark]) .ph-sun,[data-theme=dark] .ph-moon {display:none}
 .page-hero p {max-width:44ch; margin:clamp(21px,1.52vw,28px) 0 .62em; font-size:clamp(18px,1.7vw,28px); line-height:1.23; font-weight:590; text-wrap:pretty; letter-spacing:-.038em}
 .orbit-art {position:relative; isolation:isolate; aspect-ratio:1.6; display:grid; place-items:center}
 .planet-return {width:54%; display:block; border-radius:50%}
+.page-building .page-hero p {text-wrap:balance}
 .page-building .planet-return {width:59%}
 .planet-return :is(img,.planet-model) {width:100%; aspect-ratio:1}
 .page-building .planet-return :is(img,.planet-model) {aspect-ratio:1.1}
